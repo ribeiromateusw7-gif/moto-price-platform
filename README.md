@@ -70,6 +70,17 @@ pnpm test
 pnpm build
 ```
 
+## Build estático da demonstração
+
+Para gerar a saída estática do frontend demonstrativo, instale apenas o workspace web usando o lockfile e execute o build com o modo de exportação habilitado:
+
+```bash
+pnpm install --frozen-lockfile --filter '@moto-price/web...'
+MOTO_PRICE_STATIC_EXPORT=1 pnpm --filter '@moto-price/web' build
+```
+
+O artefato fica em `apps/web/out/`. Este processo não implanta a API NestJS nem ativa banco de dados; os produtos continuam sendo exemplos de demonstração.
+
 Detalhes, limitações e próximos passos: `docs/DEVELOPMENT.md`.
 
 ## Próximas decisões e implementação

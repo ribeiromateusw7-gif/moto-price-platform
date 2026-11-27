@@ -41,6 +41,14 @@ Transformar a tela inicial simples em uma interface de catálogo de peças para 
 - **Wordmark e marca:** manter o nome “MotoPreço” e integrar a engrenagem vetorial como marca e motivo da interface.
 - **Cor própria:** verde-lima atual, usado com parcimônia em ações e estados relevantes.
 
+## Preparação de build para publicação
+
+- Preparar um artefato estático da interface demonstrativa atual, já que a rota inicial e seus dados locais não dependem de renderização no servidor, banco ou API.
+- Tornar a saída estática selecionável pelo processo de build via `MOTO_PRICE_STATIC_EXPORT=1`, preservando `output: "standalone"` como padrão para Preview e para eventual implantação full-stack futura.
+- Usar o workspace e o lockfile existentes: instalação congelada e filtrada para `@moto-price/web`, seguida do `next build` com exportação estática. A saída é `apps/web/out`, que deve incluir `index.html` e o manifesto `manus-routes.json`.
+- Configurar o domínio WebDev `build` para executar esse comando a partir da raiz e publicar `apps/web/out`. A API NestJS está fora deste artefato: não habilitar servidor ou banco nesta etapa, pois o frontend continua demonstrativo e não consome a API.
+- Registrar checkpoint do código/configuração, mas manter `auto_publish:false` e não executar Publish; a integração hosted de produção só ocorre quando o usuário solicitar a publicação.
+
 ## Próxima etapa depois desta entrega
 
 Ligar a interface a catálogo persistente e dados reais de lojas, preços e compatibilidade, com origem e atualização rastreáveis; só então substituir os exemplos de demonstração por informação comercial real.
